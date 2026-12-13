@@ -148,6 +148,8 @@ def update_streak_svg():
     with open("assets/streak-stats.svg", "w") as f:
         f.write(svg)
 
+    update_contribution_graph_svg(day_counts)
+
     # 2. Update cache busters in README.md
     with open("README.md", "r") as f:
         readme = f.read()
@@ -157,6 +159,125 @@ def update_streak_svg():
 
     with open("README.md", "w") as f:
         f.write(updated_readme)
+
+
+def update_contribution_graph_svg(day_counts):
+    last_30 = day_counts[-30:] if len(day_counts) >= 30 else day_counts
+    if not last_30:
+        return
+
+    width, height = 1000, 320
+    pad_left, pad_right = 68, 36
+    pad_top, pad_bottom = 64, 52
+    plot_w = width - pad_left - pad_right
+    plot_h = height - pad_top - pad_bottom
+
+    counts = [c for _, c in last_30]
+    total_30 = sum(counts)
+    max_c = max(counts) if counts else 1
+
+    # Choose a clean Y-axis ceiling divisible by 4
+    if max_c <= 4:
+        y_max = 4
+    else:
+        step = max(1, (max_c + 3) // 4)
+        # Round step up to a nice multiple if large
+        if step > 10:
+            step = ((step + 4) // 5) * 5
+        elif step > 4:
+            step = ((step + 1) // 2) * 2
+        y_max = step * 4
+
+    n = len(last_30)
+    points = []
+    for i, (d, c) in enumerate(last_30):
+        x = pad_left + (i / max(1, n - 1)) * plot_w
+        y = pad_top + plot_h - (c / y_max) * plot_h
+        points.append((x, y, d, c))
+
+    # Build smooth cubic bezier path (Catmull-Rom-like) clamped to plot bottom
+    bottom_y = pad_top + plot_h
+    if len(points) == 1:
+        line_path = f"M {points[0][0]:.2f},{points[0][1]:.2f}"
+    else:
+        cmds = [f"M {points[0][0]:.2f},{points[0][1]:.2f}"]
+        for i in range(len(points) - 1):
+            p0 = points[max(0, i - 1)]
+            p1 = points[i]
+            p2 = points[i + 1]
+            p3 = points[min(len(points) - 1, i + 2)]
+
+            cp1x = p1[0] + (p2[0] - p0[0]) / 6.0
+            cp1y = p1[1] + (p2[1] - p0[1]) / 6.0
+            cp2x = p2[0] - (p3[0] - p1[0]) / 6.0
+            cp2y = p2[1] - (p3[1] - p1[1]) / 6.0
+
+            # Clamp control points within [pad_top, bottom_y] to avoid overshooting below 0
+            cp1y = max(pad_top, min(bottom_y, cp1y))
+            cp2y = max(pad_top, min(bottom_y, cp2y))
+            cmds.append(f"C {cp1x:.2f},{cp1y:.2f} {cp2x:.2f},{cp2y:.2f} {p2[0]:.2f},{p2[1]:.2f}")
+        line_path = " ".join(cmds)
+
+    area_path = (
+        f"{line_path} L {points[-1][0]:.2f},{bottom_y:.2f} "
+        f"L {points[0][0]:.2f},{bottom_y:.2f} Z"
+    )
+
+    grid_lines = []
+    for tick_idx in range(5):
+        val = int(y_max * tick_idx / 4)
+        gy = bottom_y - (tick_idx / 4) * plot_h
+        grid_lines.append(
+            f"<line x1='{pad_left}' y1='{gy:.2f}' x2='{width - pad_right}' y2='{gy:.2f}' "
+            f"stroke='#21262d' stroke-width='1' stroke-dasharray='4 4'/>"
+        )
+        grid_lines.append(
+            f"<text x='{pad_left - 12}' y='{gy + 4:.2f}' text-anchor='end' fill='#8b949e' "
+            f"font-family='\"Segoe UI\", Ubuntu, sans-serif' font-size='11'>{val}</text>"
+        )
+
+    x_labels = []
+    label_indices = sorted(set(list(range(0, n, 5)) + [n - 1]))
+    for idx in label_indices:
+        px, _, d, _ = points[idx]
+        x_labels.append(
+            f"<text x='{px:.2f}' y='{bottom_y + 22}' text-anchor='middle' fill='#8b949e' "
+            f"font-family='\"Segoe UI\", Ubuntu, sans-serif' font-size='11'>{d.strftime('%b %d')}</text>"
+        )
+
+    dots = []
+    for px, py, d, c in points:
+        dots.append(
+            f"<circle cx='{px:.2f}' cy='{py:.2f}' r='4' fill='#f05032' stroke='#0d1117' stroke-width='1.5'>"
+            f"<title>{d.strftime('%Y-%m-%d')}: {c} contribution{'s' if c != 1 else ''}</title></circle>"
+        )
+
+    svg = f"""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {width} {height}' width='{width}' height='{height}' role='img' aria-label='AtiaAbk Contribution Graph'>
+    <defs>
+        <linearGradient id='areaGrad' x1='0' y1='0' x2='0' y2='1'>
+            <stop offset='0%' stop-color='#388bfd' stop-opacity='0.42'/>
+            <stop offset='100%' stop-color='#388bfd' stop-opacity='0.02'/>
+        </linearGradient>
+    </defs>
+    <rect width='{width}' height='{height}' rx='8' fill='#0d1117'/>
+    <text x='{pad_left}' y='34' fill='#58a6ff' font-family='"Segoe UI", Ubuntu, sans-serif' font-size='18' font-weight='700'>
+        AtiaAbk's Contribution Graph
+    </text>
+    <text x='{width - pad_right}' y='34' text-anchor='end' fill='#8b949e' font-family='"Segoe UI", Ubuntu, sans-serif' font-size='12'>
+        Last {n} Days • <tspan fill='#38BDAE' font-weight='600'>{total_30} Contributions</tspan>
+    </text>
+    {''.join(grid_lines)}
+    <path d='{area_path}' fill='url(#areaGrad)'/>
+    <path d='{line_path}' fill='none' stroke='#388bfd' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/>
+    {''.join(dots)}
+    {''.join(x_labels)}
+    <text x='20' y='{pad_top + plot_h / 2:.2f}' text-anchor='middle' transform='rotate(-90 20 {pad_top + plot_h / 2:.2f})' fill='#58a6ff' font-family='"Segoe UI", Ubuntu, sans-serif' font-size='11' font-weight='600'>
+        Contributions
+    </text>
+</svg>"""
+
+    with open("assets/contribution-graph.svg", "w") as f:
+        f.write(svg)
 
 if __name__ == "__main__":
     update_streak_svg()

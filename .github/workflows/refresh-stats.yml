@@ -29,7 +29,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add assets/streak-stats.svg README.md
+          git add assets/streak-stats.svg assets/contribution-graph.svg README.md
           if ! git diff --staged --quiet; then
             git commit -m "chore(stats): update live streak and refresh cache [skip ci]"
             git push
