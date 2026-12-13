@@ -102,7 +102,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.acunetix.com" target="_blank" rel="noreferrer"><img src="assets/icons/acunetix.svg" width="46" height="46" alt="Acunetix" title="Acunetix Vulnerability Scanner"/></a> &nbsp;
+  <a href="https://www.acunetix.com" target="_blank" rel="noreferrer"><img src="assets/icons/acunetix.png" width="46" height="46" alt="Acunetix" title="Acunetix Vulnerability Scanner"/></a> &nbsp;
   <a href="https://www.cisco.com" target="_blank" rel="noreferrer"><img src="https://cdn.simpleicons.org/cisco/1BA0D7" width="46" height="46" alt="Cisco Packet Tracer" title="Cisco Packet Tracer"/></a> &nbsp;
   <a href="https://cloud.oracle.com" target="_blank" rel="noreferrer"><img src="assets/icons/oracle.svg" width="46" height="46" alt="Oracle Cloud" title="Oracle Cloud Infrastructure"/></a> &nbsp;
   <a href="https://www.debian.org" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/debian/debian-original.svg" width="46" height="46" alt="Debian" title="Debian GNU/Linux"/></a> &nbsp;
