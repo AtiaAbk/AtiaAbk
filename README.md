@@ -115,8 +115,7 @@
   <a href="https://www.unrealengine.com" target="_blank" rel="noreferrer"><img src="assets/icons/unrealengine.svg" width="46" height="46" alt="Unreal Engine 5" title="Unreal Engine 5"/></a> &nbsp;
   <a href="https://jmonkeyengine.org" target="_blank" rel="noreferrer"><img src="assets/icons/jmonkey.png" width="46" height="46" alt="jMonkeyEngine" title="jMonkeyEngine 3D"/></a> &nbsp;
   <a href="https://www.canva.com" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/canva/canva-original.svg" width="46" height="46" alt="Canva" title="Canva"/></a> &nbsp;
-  <a href="https://www.capcut.com" target="_blank" rel="noreferrer"><img src="assets/icons/capcut.svg" width="46" height="46" alt="CapCut" title="CapCut"/></a> &nbsp;
-  <a href="https://studio.youtube.com" target="_blank" rel="noreferrer"><img src="assets/icons/youtube_studio.svg" width="46" height="46" alt="Google Creator Studio" title="Google Creator Studio / YouTube Studio"/></a>
+  <a href="https://www.capcut.com" target="_blank" rel="noreferrer"><img src="assets/icons/capcut.svg" width="46" height="46" alt="CapCut" title="CapCut"/></a>
 </p>
 
 <p align="center">
