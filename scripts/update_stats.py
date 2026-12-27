@@ -279,5 +279,159 @@ def update_contribution_graph_svg(day_counts):
     with open("assets/contribution-graph.svg", "w") as f:
         f.write(svg)
 
+
+def _gh_get(url):
+    import json
+    import os
+    headers = {
+        "User-Agent": "AtiaAbk-Profile-Updater",
+        "Accept": "application/vnd.github+json",
+    }
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+LANG_COLORS = {
+    "Python": "#3572A5",
+    "JavaScript": "#f1e05a",
+    "TypeScript": "#3178c6",
+    "HTML": "#e34c26",
+    "CSS": "#563d7c",
+    "C": "#555555",
+    "C++": "#f34b7d",
+    "C#": "#178600",
+    "Java": "#b07219",
+    "Jupyter Notebook": "#DA5B0B",
+    "Shell": "#89e051",
+    "Dart": "#00B4AB",
+    "Go": "#00ADD8",
+    "Rust": "#dea584",
+    "PHP": "#4F5D95",
+    "Kotlin": "#A97BFF",
+    "Swift": "#F05138",
+    "Vue": "#41b883",
+    "SCSS": "#c6538c",
+    "Other": "#8b949e",
+}
+
+
+def update_github_stats_and_langs():
+    username = "AtiaAbk"
+    user = _gh_get(f"https://api.github.com/users/{username}")
+    repos = _gh_get(f"https://api.github.com/users/{username}/repos?per_page=100&type=owner")
+
+    total_stars = sum(r.get("stargazers_count", 0) for r in repos if not r.get("fork"))
+    total_forks = sum(r.get("forks_count", 0) for r in repos if not r.get("fork"))
+    public_repos = user.get("public_repos", len(repos))
+    followers = user.get("followers", 0)
+
+    # Pull total contributions from GitHub contributions page
+    total_contribs = "—"
+    try:
+        req = urllib.request.Request(
+            f"https://github.com/users/{username}/contributions",
+            headers={"User-Agent": "Mozilla/5.0"},
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            html = resp.read().decode("utf-8")
+        m = re.search(r"([\d,]+)\s+contributions\s+in the last year", html)
+        if m:
+            total_contribs = m.group(1)
+    except Exception:
+        pass
+
+    # Build GitHub Stats SVG (495x195, Tokyo Night / GitHub Dark)
+    rows = [
+        ("Total Contributions (1y)", total_contribs, "#39d353"),
+        ("Total Stars Earned", str(total_stars), "#f1e05a"),
+        ("Public Repositories", str(public_repos), "#58a6ff"),
+        ("Total Forks", str(total_forks), "#a371f7"),
+        ("Followers", str(followers), "#38BDAE"),
+    ]
+    row_svg = []
+    for i, (label, val, col) in enumerate(rows):
+        y = 70 + i * 25
+        row_svg.append(
+            f"<circle cx='30' cy='{y - 4}' r='3.5' fill='{col}'/>"
+            f"<text x='42' y='{y}' fill='#c9d1d9' font-family='\"Segoe UI\", Ubuntu, sans-serif' font-size='13' font-weight='500'>{label}</text>"
+            f"<text x='462' y='{y}' text-anchor='end' fill='#f0f6fc' font-family='\"Segoe UI\", Ubuntu, sans-serif' font-size='13' font-weight='700'>{val}</text>"
+        )
+
+    stats_svg = f"""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 495 195' width='495' height='195' role='img' aria-label="{username}'s GitHub Stats">
+    <rect x='0.5' y='0.5' width='494' height='194' rx='8' fill='#0d1117' stroke='#30363d' stroke-width='1'/>
+    <rect x='0.5' y='0.5' width='494' height='3' rx='1.5' fill='#58a6ff'/>
+    <text x='24' y='36' fill='#58a6ff' font-family='"Segoe UI", Ubuntu, sans-serif' font-size='17' font-weight='700'>{username}'s GitHub Stats</text>
+    <text x='470' y='35' text-anchor='end' fill='#39d353' font-family='"Segoe UI", Ubuntu, sans-serif' font-size='11' font-weight='600'>● LIVE</text>
+    <line x1='24' y1='47' x2='471' y2='47' stroke='#21262d' stroke-width='1'/>
+    {''.join(row_svg)}
+</svg>"""
+    with open("assets/github-stats.svg", "w") as f:
+        f.write(stats_svg)
+
+    # Aggregate primary languages across owned non-fork repos
+    lang_counts = {}
+    for r in repos:
+        if r.get("fork"):
+            continue
+        lang = r.get("language")
+        if lang:
+            lang_counts[lang] = lang_counts.get(lang, 0) + 1
+
+    total_lang_repos = sum(lang_counts.values()) or 1
+    top = sorted(lang_counts.items(), key=lambda x: x[1], reverse=True)[:6]
+    other_count = total_lang_repos - sum(v for _, v in top)
+    if other_count > 0:
+        top.append(("Other", other_count))
+
+    # Build stacked bar
+    bar_x, bar_y, bar_w, bar_h = 24, 62, 302, 10
+    cur_x = float(bar_x)
+    bar_rects = []
+    for lang, cnt in top:
+        seg_w = (cnt / total_lang_repos) * bar_w
+        col = LANG_COLORS.get(lang, LANG_COLORS["Other"])
+        bar_rects.append(f"<rect x='{cur_x:.2f}' y='{bar_y}' width='{seg_w:.2f}' height='{bar_h}' fill='{col}'/>")
+        cur_x += seg_w
+
+    # 2-column legend
+    legend_svg = []
+    for i, (lang, cnt) in enumerate(top):
+        col_idx = i % 2
+        row_idx = i // 2
+        lx = 24 + col_idx * 158
+        ly = 98 + row_idx * 25
+        pct = (cnt / total_lang_repos) * 100
+        color = LANG_COLORS.get(lang, LANG_COLORS["Other"])
+        disp = lang if len(lang) <= 13 else lang[:12] + "…"
+        legend_svg.append(
+            f"<circle cx='{lx + 4}' cy='{ly - 4}' r='4.5' fill='{color}'/>"
+            f"<text x='{lx + 15}' y='{ly}' fill='#c9d1d9' font-family='\"Segoe UI\", Ubuntu, sans-serif' font-size='11.5'>{disp} <tspan fill='#8b949e'>{pct:.1f}%</tspan></text>"
+        )
+
+    langs_svg = f"""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 195' width='350' height='195' role='img' aria-label='Top Languages'>
+    <defs>
+        <clipPath id='langBarClip'>
+            <rect x='{bar_x}' y='{bar_y}' width='{bar_w}' height='{bar_h}' rx='5'/>
+        </clipPath>
+    </defs>
+    <rect x='0.5' y='0.5' width='349' height='194' rx='8' fill='#0d1117' stroke='#30363d' stroke-width='1'/>
+    <rect x='0.5' y='0.5' width='349' height='3' rx='1.5' fill='#39d353'/>
+    <text x='24' y='36' fill='#58a6ff' font-family='"Segoe UI", Ubuntu, sans-serif' font-size='17' font-weight='700'>Top Languages</text>
+    <text x='326' y='35' text-anchor='end' fill='#8b949e' font-family='"Segoe UI", Ubuntu, sans-serif' font-size='11'>{total_lang_repos} repos</text>
+    <line x1='24' y1='47' x2='326' y2='47' stroke='#21262d' stroke-width='1'/>
+    <g clip-path='url(#langBarClip)'>
+        {''.join(bar_rects)}
+    </g>
+    {''.join(legend_svg)}
+</svg>"""
+    with open("assets/top-langs.svg", "w") as f:
+        f.write(langs_svg)
+
+
 if __name__ == "__main__":
     update_streak_svg()
+    update_github_stats_and_langs()
