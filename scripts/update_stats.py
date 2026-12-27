@@ -362,8 +362,16 @@ def update_github_stats_and_langs():
         )
 
     stats_svg = f"""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 495 195' width='495' height='195' role='img' aria-label="{username}'s GitHub Stats">
-    <rect x='0.5' y='0.5' width='494' height='194' rx='8' fill='#0d1117' stroke='#30363d' stroke-width='1'/>
-    <rect x='0.5' y='0.5' width='494' height='3' rx='1.5' fill='#58a6ff'/>
+    <defs>
+        <clipPath id='statsCardClip'>
+            <rect x='0' y='0' width='495' height='195' rx='8'/>
+        </clipPath>
+    </defs>
+    <g clip-path='url(#statsCardClip)'>
+        <rect x='0' y='0' width='495' height='195' fill='#0d1117'/>
+        <rect x='0' y='0' width='495' height='3' fill='#58a6ff'/>
+    </g>
+    <rect x='0.5' y='0.5' width='494' height='194' rx='8' fill='none' stroke='#30363d' stroke-width='1'/>
     <text x='24' y='36' fill='#58a6ff' font-family='"Segoe UI", Ubuntu, sans-serif' font-size='17' font-weight='700'>{username}'s GitHub Stats</text>
     <text x='470' y='35' text-anchor='end' fill='#39d353' font-family='"Segoe UI", Ubuntu, sans-serif' font-size='11' font-weight='600'>● LIVE</text>
     <line x1='24' y1='47' x2='471' y2='47' stroke='#21262d' stroke-width='1'/>
@@ -406,7 +414,7 @@ def update_github_stats_and_langs():
         ly = 98 + row_idx * 25
         pct = (cnt / total_lang_repos) * 100
         color = LANG_COLORS.get(lang, LANG_COLORS["Other"])
-        disp = lang if len(lang) <= 13 else lang[:12] + "…"
+        disp = "Jupyter" if lang == "Jupyter Notebook" else (lang if len(lang) <= 13 else lang[:12] + "…")
         legend_svg.append(
             f"<circle cx='{lx + 4}' cy='{ly - 4}' r='4.5' fill='{color}'/>"
             f"<text x='{lx + 15}' y='{ly}' fill='#c9d1d9' font-family='\"Segoe UI\", Ubuntu, sans-serif' font-size='11.5'>{disp} <tspan fill='#8b949e'>{pct:.1f}%</tspan></text>"
@@ -414,12 +422,18 @@ def update_github_stats_and_langs():
 
     langs_svg = f"""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 195' width='350' height='195' role='img' aria-label='Top Languages'>
     <defs>
+        <clipPath id='langsCardClip'>
+            <rect x='0' y='0' width='350' height='195' rx='8'/>
+        </clipPath>
         <clipPath id='langBarClip'>
             <rect x='{bar_x}' y='{bar_y}' width='{bar_w}' height='{bar_h}' rx='5'/>
         </clipPath>
     </defs>
-    <rect x='0.5' y='0.5' width='349' height='194' rx='8' fill='#0d1117' stroke='#30363d' stroke-width='1'/>
-    <rect x='0.5' y='0.5' width='349' height='3' rx='1.5' fill='#39d353'/>
+    <g clip-path='url(#langsCardClip)'>
+        <rect x='0' y='0' width='350' height='195' fill='#0d1117'/>
+        <rect x='0' y='0' width='350' height='3' fill='#39d353'/>
+    </g>
+    <rect x='0.5' y='0.5' width='349' height='194' rx='8' fill='none' stroke='#30363d' stroke-width='1'/>
     <text x='24' y='36' fill='#58a6ff' font-family='"Segoe UI", Ubuntu, sans-serif' font-size='17' font-weight='700'>Top Languages</text>
     <text x='326' y='35' text-anchor='end' fill='#8b949e' font-family='"Segoe UI", Ubuntu, sans-serif' font-size='11'>{total_lang_repos} repos</text>
     <line x1='24' y1='47' x2='326' y2='47' stroke='#21262d' stroke-width='1'/>
