@@ -126,6 +126,7 @@
 
 | Project | Tech | What It Does |
 | :--- | :--- | :--- |
+| [**repo-ready**](https://github.com/AtiaAbk/repo-ready) | `Python` · `Security` | Zero-dependency CLI auditing AI agent configs (`AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `mcp.json`), OSS readiness & secrets |
 | [**ACCESS**](https://github.com/AtiaAbk/ACCESS) | `Python` | Hybrid offline + online AI desktop assistant for Windows & macOS |
 | [**Queflow-app**](https://github.com/AtiaAbk/Queflow-app) | `Python` | AI-integrated task manager agent |
 | [**Vehicle-Tracking-System**](https://github.com/AtiaAbk/Vehicle-Tracking-System) | `Python` · `YOLOv8` | Real-time vehicle detection and counting |
@@ -136,11 +137,14 @@
 
 | Repository | Pull Request | Area | Status |
 | :--- | :--- | :--- | :--- |
+| [**KubeOrch/ui**](https://github.com/KubeOrch/ui) | [#132 — Show invite link copied toast only on clipboard success](https://github.com/KubeOrch/ui/pull/132) | `TypeScript` · `React` | Approved |
+| [**OpenMS/OpenMS-benchmarking**](https://github.com/OpenMS/OpenMS-benchmarking) | [#121 — Require `fixtures` to be a list of path strings](https://github.com/OpenMS/OpenMS-benchmarking/pull/121) | `Python` · `CI` | Open |
 | [**mirabase/mirabase**](https://github.com/mirabase/mirabase) | [#693 — Stop change watch before buffered events after cancellation](https://github.com/mirabase/mirabase/pull/693) | `Python` · `TypeScript` · `Go` | Open |
 | [**dataform-co/dataform**](https://github.com/dataform-co/dataform) | [#2675 — Treat `#` comments like `--` in SQLX lexer and formatter](https://github.com/dataform-co/dataform/pull/2675) | `TypeScript` | Open |
-| [**Siddhant-K-code/agent-trace**](https://github.com/Siddhant-K-code/agent-trace) | [#1020 — Leave conflicting GitLab MCP targets empty](https://github.com/Siddhant-K-code/agent-trace/pull/1020) | `Python` | Open |
-| [**OWASP/DockSec**](https://github.com/OWASP/DockSec) | [#465 — Mock KEV catalog in `TestBaselineGate`](https://github.com/OWASP/DockSec/pull/465) | `Python` · `CI` | Approved |
 | [**sno-ai/agent-skills**](https://github.com/sno-ai/agent-skills) | [#355 — Handle non-object JSON and invalid UTF-8 in `todo.sh` ledger](https://github.com/sno-ai/agent-skills/pull/355) | `Python` · `Shell` | Open |
+| [**sno-ai/agent-skills**](https://github.com/sno-ai/agent-skills) | [#356 — Reject out-of-range `TODO_STALE_DAYS` with exit 64](https://github.com/sno-ai/agent-skills/pull/356) | `Python` · `Shell` | Open |
+| [**Siddhant-K-code/agent-trace**](https://github.com/Siddhant-K-code/agent-trace) | [#1020 — Leave conflicting GitLab MCP targets empty](https://github.com/Siddhant-K-code/agent-trace/pull/1020) | `Python` | Open |
+| [**OWASP/DockSec**](https://github.com/OWASP/DockSec) | [#465 — Mock KEV catalog in `TestBaselineGate`](https://github.com/OWASP/DockSec/pull/465) | `Python` · `CI` | Closed (dup of #464) |
 
 <p align="center">
   <img src="assets/divider.svg" alt="" width="100%"/>
