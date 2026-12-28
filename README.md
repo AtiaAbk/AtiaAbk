@@ -139,6 +139,8 @@
 | [**mirabase/mirabase**](https://github.com/mirabase/mirabase) | [#693 — Stop change watch before buffered events after cancellation](https://github.com/mirabase/mirabase/pull/693) | `Python` · `TypeScript` · `Go` | Open |
 | [**dataform-co/dataform**](https://github.com/dataform-co/dataform) | [#2675 — Treat `#` comments like `--` in SQLX lexer and formatter](https://github.com/dataform-co/dataform/pull/2675) | `TypeScript` | Open |
 | [**Siddhant-K-code/agent-trace**](https://github.com/Siddhant-K-code/agent-trace) | [#1020 — Leave conflicting GitLab MCP targets empty](https://github.com/Siddhant-K-code/agent-trace/pull/1020) | `Python` | Open |
+| [**OWASP/DockSec**](https://github.com/OWASP/DockSec) | [#465 — Mock KEV catalog in `TestBaselineGate`](https://github.com/OWASP/DockSec/pull/465) | `Python` · `CI` | Approved |
+| [**sno-ai/agent-skills**](https://github.com/sno-ai/agent-skills) | [#355 — Handle non-object JSON and invalid UTF-8 in `todo.sh` ledger](https://github.com/sno-ai/agent-skills/pull/355) | `Python` · `Shell` | Open |
 
 <p align="center">
   <img src="assets/divider.svg" alt="" width="100%"/>
