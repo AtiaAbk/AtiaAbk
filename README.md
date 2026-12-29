@@ -57,7 +57,7 @@
 | [**OpenMS/OpenMS-benchmarking**](https://github.com/OpenMS/OpenMS-benchmarking) | [#121 — Require `fixtures` to be a list of path strings](https://github.com/OpenMS/OpenMS-benchmarking/pull/121) | `Python` · `CI` | Open |
 | [**sno-ai/agent-skills**](https://github.com/sno-ai/agent-skills) | [#355 — Handle non-object JSON and invalid UTF-8 in `todo.sh` ledger](https://github.com/sno-ai/agent-skills/pull/355) | `Python` · `Shell` | Open |
 | [**sno-ai/agent-skills**](https://github.com/sno-ai/agent-skills) | [#356 — Reject out-of-range `TODO_STALE_DAYS` with exit 64](https://github.com/sno-ai/agent-skills/pull/356) | `Python` · `Shell` | Open |
-| [**Siddhant-K-code/agent-trace**](https://github.com/Siddhant-K-code/agent-trace) | [#1020 — Leave conflicting GitLab MCP targets empty](https://github.com/Siddhant-K-code/agent-trace/pull/1020) | `Python` | Open |
+| [**Siddhant-K-code/agent-trace**](https://github.com/Siddhant-K-code/agent-trace) | [#1020 — Leave conflicting GitLab MCP targets empty](https://github.com/Siddhant-K-code/agent-trace/pull/1020) | `Python` | Closed (dup of #1019) |
 | [**OWASP/DockSec**](https://github.com/OWASP/DockSec) | [#465 — Mock KEV catalog in `TestBaselineGate`](https://github.com/OWASP/DockSec/pull/465) | `Python` · `CI` | Closed (dup of #464) |
 
 <p align="center">
