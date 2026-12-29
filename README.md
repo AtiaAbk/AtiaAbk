@@ -50,7 +50,7 @@
 
 | Repository | Pull Request | Area | Status |
 | :--- | :--- | :--- | :--- |
-| [**dataform-co/dataform**](https://github.com/dataform-co/dataform) | [#2675 — Treat `#` comments like `--` in SQLX lexer and formatter](https://github.com/dataform-co/dataform/pull/2675) | `TypeScript` | Open (review addressed, CLA passed) |
+| [**dataform-co/dataform**](https://github.com/dataform-co/dataform) | [#2675 — Treat `#` comments like `--` in SQLX lexer and formatter](https://github.com/dataform-co/dataform/pull/2675) | `TypeScript` | Approved (CI green) |
 | [**KubeOrch/ui**](https://github.com/KubeOrch/ui) | [#132 — Show invite link copied toast only on clipboard success](https://github.com/KubeOrch/ui/pull/132) | `TypeScript` · `React` | Approved |
 | [**mirabase/mirabase**](https://github.com/mirabase/mirabase) | [#693 — Stop change watch before buffered events after cancellation](https://github.com/mirabase/mirabase/pull/693) | `Python` · `TypeScript` · `Go` | Open (verified) |
 | [**OpenRootdev/toolindex**](https://github.com/OpenRootdev/toolindex) | [#696 — Add `repo-ready` listing](https://github.com/OpenRootdev/toolindex/pull/696) | `JSON` · `Directory` | Open (checks passed) |
