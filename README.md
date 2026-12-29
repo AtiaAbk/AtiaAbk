@@ -27,7 +27,7 @@
   <img src="assets/icons/facebook.svg" width="36" height="36" alt="Facebook"/>
 </a>
 &nbsp;&nbsp;
-<a href="https://www.reddit.com/user/Funny_Trust8933/" target="_blank" title="Reddit">
+<a href="https://www.reddit.com/user/Capable-Primary3546/" target="_blank" title="Reddit">
   <img src="assets/icons/reddit.svg" width="36" height="36" alt="Reddit"/>
 </a>
 
