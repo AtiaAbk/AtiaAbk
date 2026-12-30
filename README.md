@@ -61,6 +61,8 @@
 | [**Siddhant-K-code/agent-trace**](https://github.com/Siddhant-K-code/agent-trace) | [#1020 — Leave conflicting GitLab MCP targets empty](https://github.com/Siddhant-K-code/agent-trace/pull/1020) | `Python` | Closed (#1019 opened first) |
 | [**OWASP/DockSec**](https://github.com/OWASP/DockSec) | [#465 — Mock KEV catalog in `TestBaselineGate`](https://github.com/OWASP/DockSec/pull/465) | `Python` · `CI` | Approved; closed (#464 merged first) |
 
+**Upstream Bug Reports:** [**IBM/mcp-context-forge#8071**](https://github.com/IBM/mcp-context-forge/issues/8071) — `SafeHTMLSanitizerPlugin` drops content after void or self-closing dangerous tags (`Open`)
+
 <p align="center">
   <img src="assets/divider.svg" alt="" width="100%"/>
 </p>
