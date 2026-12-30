@@ -56,7 +56,7 @@
 | [**OpenRootdev/toolindex**](https://github.com/OpenRootdev/toolindex) | [#696 — Add `repo-ready` listing](https://github.com/OpenRootdev/toolindex/pull/696) | `JSON` · `Directory` | **Merged ✅** |
 | [**KubeOrch/ui**](https://github.com/KubeOrch/ui) | [#132 — Show invite link copied toast only on clipboard success](https://github.com/KubeOrch/ui/pull/132) | `TypeScript` · `React` | Approved |
 | [**mirabase/mirabase**](https://github.com/mirabase/mirabase) | [#693 — Stop change watch before buffered events after cancellation](https://github.com/mirabase/mirabase/pull/693) | `Python` · `TypeScript` · `Go` | Open (verified) |
-| [**OpenMS/OpenMS-benchmarking**](https://github.com/OpenMS/OpenMS-benchmarking) | [#121 — Require `fixtures` to be a list of path strings](https://github.com/OpenMS/OpenMS-benchmarking/pull/121) | `Python` · `CI` | Open |
+| [**OpenMS/OpenMS-benchmarking**](https://github.com/OpenMS/OpenMS-benchmarking) | [#121 — Require `fixtures` to be a list of path strings](https://github.com/OpenMS/OpenMS-benchmarking/pull/121) | `Python` · `CI` | Closed (#124 chosen) |
 | [**Siddhant-K-code/agent-trace**](https://github.com/Siddhant-K-code/agent-trace) | [#1020 — Leave conflicting GitLab MCP targets empty](https://github.com/Siddhant-K-code/agent-trace/pull/1020) | `Python` | Closed (#1019 opened first) |
 | [**OWASP/DockSec**](https://github.com/OWASP/DockSec) | [#465 — Mock KEV catalog in `TestBaselineGate`](https://github.com/OWASP/DockSec/pull/465) | `Python` · `CI` | Approved; closed (#464 merged first) |
 
