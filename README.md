@@ -57,6 +57,7 @@
 | [**OpenRootdev/toolindex**](https://github.com/OpenRootdev/toolindex) | [#696 — Add `repo-ready` listing](https://github.com/OpenRootdev/toolindex/pull/696) | `JSON` · `Directory` | **Merged ✅** |
 | [**IBM/mcp-context-forge**](https://github.com/IBM/mcp-context-forge) | [#8074 — Preserve content after void/self-closing dangerous tags (fixes #8071)](https://github.com/IBM/mcp-context-forge/pull/8074) | `Python` · `Plugins` | Open |
 | [**ml-explore/mlx-lm**](https://github.com/ml-explore/mlx-lm) *(Apple)* | [#2231 — Handle zero-argument and unnamed LongCat tool calls](https://github.com/ml-explore/mlx-lm/pull/2231) | `Python` · `LLM` | Open |
+| [**intel/auto-round**](https://github.com/intel/auto-round) | [#2874 — Tighten `scheme_entry` validation for empty options and bool bits](https://github.com/intel/auto-round/pull/2874) | `Python` · `ML` | Open |
 | [**KubeOrch/ui**](https://github.com/KubeOrch/ui) | [#132 — Show invite link copied toast only on clipboard success](https://github.com/KubeOrch/ui/pull/132) | `TypeScript` · `React` | Approved |
 | [**mirabase/mirabase**](https://github.com/mirabase/mirabase) | [#693 — Stop change watch before buffered events after cancellation](https://github.com/mirabase/mirabase/pull/693) | `Python` · `TypeScript` · `Go` | Open (verified) |
 | [**OpenMS/OpenMS-benchmarking**](https://github.com/OpenMS/OpenMS-benchmarking) | [#121 — Require `fixtures` to be a list of path strings](https://github.com/OpenMS/OpenMS-benchmarking/pull/121) | `Python` · `CI` | Closed (#124 chosen) |
