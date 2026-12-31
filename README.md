@@ -54,8 +54,6 @@
   <a href="https://github.com/IBM/mcp-context-forge/pull/8074"><img src="https://img.shields.io/badge/IBM-mcp--context--forge%20%238074-052FAD?style=flat-square" alt="IBM mcp-context-forge PR #8074 Open"/></a>
   &nbsp;
   <a href="https://github.com/ml-explore/mlx-lm/pull/2231"><img src="https://img.shields.io/badge/Apple-mlx--lm%20%232231-000000?style=flat-square&logo=apple&logoColor=white" alt="Apple mlx-lm PR #2231 Open"/></a>
-  &nbsp;
-  <a href="https://github.com/intel/auto-round/pull/2874"><img src="https://img.shields.io/badge/Intel-auto--round%20%232874-0071C5?style=flat-square&logo=intel&logoColor=white" alt="Intel auto-round PR #2874 Open"/></a>
 </p>
 
 | Repository | Pull Request | Area | Status |
@@ -66,7 +64,7 @@
 | [**sno-ai/agent-skills**](https://github.com/sno-ai/agent-skills) | [#363 — Validate UTC stamp format in `cos-since.sh`](https://github.com/sno-ai/agent-skills/pull/363) | `Bash` | **Merged ✅** |
 | **IBM** · [**IBM/mcp-context-forge**](https://github.com/IBM/mcp-context-forge) | [#8074 — Preserve content after void/self-closing dangerous tags (fixes #8071)](https://github.com/IBM/mcp-context-forge/pull/8074) | `Python` · `Plugins` | Open |
 | **APPLE** · [**ml-explore/mlx-lm**](https://github.com/ml-explore/mlx-lm) | [#2231 — Handle zero-argument and unnamed LongCat tool calls](https://github.com/ml-explore/mlx-lm/pull/2231) | `Python` · `LLM` | Open |
-| **INTEL** · [**intel/auto-round**](https://github.com/intel/auto-round) | [#2874 — Tighten `scheme_entry` validation for empty options and bool bits](https://github.com/intel/auto-round/pull/2874) | `Python` · `ML` | Open |
+| [**intel/auto-round**](https://github.com/intel/auto-round) | [#2874 — Tighten `scheme_entry` validation for empty options and bool bits](https://github.com/intel/auto-round/pull/2874) | `Python` · `ML` | Open |
 | [**KubeOrch/ui**](https://github.com/KubeOrch/ui) | [#132 — Show invite link copied toast only on clipboard success](https://github.com/KubeOrch/ui/pull/132) | `TypeScript` · `React` | Approved |
 | [**mirabase/mirabase**](https://github.com/mirabase/mirabase) | [#693 — Stop change watch before buffered events after cancellation](https://github.com/mirabase/mirabase/pull/693) | `Python` · `TypeScript` · `Go` | Open (verified) |
 | [**OpenMS/OpenMS-benchmarking**](https://github.com/OpenMS/OpenMS-benchmarking) | [#121 — Require `fixtures` to be a list of path strings](https://github.com/OpenMS/OpenMS-benchmarking/pull/121) | `Python` · `CI` | Closed (#124 chosen) |
