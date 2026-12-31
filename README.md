@@ -46,7 +46,7 @@
 | [**Health-Care-Bot**](https://github.com/AtiaAbk/Health-Care-Bot) | `Python` | Telegram bot for healthcare workflows |
 | [**atiaoishi**](https://github.com/AtiaAbk/atiaoishi) | `TypeScript` | Personal portfolio website ([live](https://atiaoishi.pages.dev/)) |
 
-## 🌍 | Open Source Contributions
+## 🐛 | Bug Fixes (Open Source PRs)
 
 | Repository | Pull Request | Area | Status |
 | :--- | :--- | :--- | :--- |
@@ -54,7 +54,6 @@
 | [**sno-ai/agent-skills**](https://github.com/sno-ai/agent-skills) | [#355 — Handle non-object JSON and invalid UTF-8 in `todo.sh` ledger](https://github.com/sno-ai/agent-skills/pull/355) | `Python` · `Shell` | **Merged ✅** |
 | [**sno-ai/agent-skills**](https://github.com/sno-ai/agent-skills) | [#356 — Reject out-of-range `TODO_STALE_DAYS` with exit 64](https://github.com/sno-ai/agent-skills/pull/356) | `Python` · `Shell` | **Merged ✅** |
 | [**sno-ai/agent-skills**](https://github.com/sno-ai/agent-skills) | [#363 — Validate UTC stamp format in `cos-since.sh`](https://github.com/sno-ai/agent-skills/pull/363) | `Bash` | **Merged ✅** |
-| [**OpenRootdev/toolindex**](https://github.com/OpenRootdev/toolindex) | [#696 — Add `repo-ready` listing](https://github.com/OpenRootdev/toolindex/pull/696) | `JSON` · `Directory` | **Merged ✅** |
 | [**IBM/mcp-context-forge**](https://github.com/IBM/mcp-context-forge) | [#8074 — Preserve content after void/self-closing dangerous tags (fixes #8071)](https://github.com/IBM/mcp-context-forge/pull/8074) | `Python` · `Plugins` | Open |
 | [**ml-explore/mlx-lm**](https://github.com/ml-explore/mlx-lm) *(Apple)* | [#2231 — Handle zero-argument and unnamed LongCat tool calls](https://github.com/ml-explore/mlx-lm/pull/2231) | `Python` · `LLM` | Open |
 | [**intel/auto-round**](https://github.com/intel/auto-round) | [#2874 — Tighten `scheme_entry` validation for empty options and bool bits](https://github.com/intel/auto-round/pull/2874) | `Python` · `ML` | Open |
@@ -63,6 +62,13 @@
 | [**OpenMS/OpenMS-benchmarking**](https://github.com/OpenMS/OpenMS-benchmarking) | [#121 — Require `fixtures` to be a list of path strings](https://github.com/OpenMS/OpenMS-benchmarking/pull/121) | `Python` · `CI` | Closed (#124 chosen) |
 | [**Siddhant-K-code/agent-trace**](https://github.com/Siddhant-K-code/agent-trace) | [#1020 — Leave conflicting GitLab MCP targets empty](https://github.com/Siddhant-K-code/agent-trace/pull/1020) | `Python` | Closed (#1019 opened first) |
 | [**OWASP/DockSec**](https://github.com/OWASP/DockSec) | [#465 — Mock KEV catalog in `TestBaselineGate`](https://github.com/OWASP/DockSec/pull/465) | `Python` · `CI` | Approved; closed (#464 merged first) |
+
+## 🌍 | Other Open Source Contributions & Maintainer Work
+
+| Repository | Pull Request | Role / Area | Status |
+| :--- | :--- | :--- | :--- |
+| [**OpenRootdev/toolindex**](https://github.com/OpenRootdev/toolindex) | [#696 — Add `repo-ready` listing](https://github.com/OpenRootdev/toolindex/pull/696) | `JSON` · `Directory` | **Merged ✅** |
+| [**AtiaAbk/repo-ready**](https://github.com/AtiaAbk/repo-ready) | [#13 — Detect broken relative README links (by @chenhuaicy)](https://github.com/AtiaAbk/repo-ready/pull/13) | Maintainer · Review | **Merged ✅** |
 
 <p align="center">
   <img src="assets/divider.svg" alt="" width="100%"/>
