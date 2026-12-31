@@ -55,13 +55,12 @@
 | [**sno-ai/agent-skills**](https://github.com/sno-ai/agent-skills) | [#356 — Reject out-of-range `TODO_STALE_DAYS` with exit 64](https://github.com/sno-ai/agent-skills/pull/356) | `Python` · `Shell` | **Merged ✅** |
 | [**sno-ai/agent-skills**](https://github.com/sno-ai/agent-skills) | [#363 — Validate UTC stamp format in `cos-since.sh`](https://github.com/sno-ai/agent-skills/pull/363) | `Bash` | **Merged ✅** |
 | [**OpenRootdev/toolindex**](https://github.com/OpenRootdev/toolindex) | [#696 — Add `repo-ready` listing](https://github.com/OpenRootdev/toolindex/pull/696) | `JSON` · `Directory` | **Merged ✅** |
+| [**IBM/mcp-context-forge**](https://github.com/IBM/mcp-context-forge) | [#8074 — Preserve content after void/self-closing dangerous tags (fixes #8071)](https://github.com/IBM/mcp-context-forge/pull/8074) | `Python` · `Plugins` | Open |
 | [**KubeOrch/ui**](https://github.com/KubeOrch/ui) | [#132 — Show invite link copied toast only on clipboard success](https://github.com/KubeOrch/ui/pull/132) | `TypeScript` · `React` | Approved |
 | [**mirabase/mirabase**](https://github.com/mirabase/mirabase) | [#693 — Stop change watch before buffered events after cancellation](https://github.com/mirabase/mirabase/pull/693) | `Python` · `TypeScript` · `Go` | Open (verified) |
 | [**OpenMS/OpenMS-benchmarking**](https://github.com/OpenMS/OpenMS-benchmarking) | [#121 — Require `fixtures` to be a list of path strings](https://github.com/OpenMS/OpenMS-benchmarking/pull/121) | `Python` · `CI` | Closed (#124 chosen) |
 | [**Siddhant-K-code/agent-trace**](https://github.com/Siddhant-K-code/agent-trace) | [#1020 — Leave conflicting GitLab MCP targets empty](https://github.com/Siddhant-K-code/agent-trace/pull/1020) | `Python` | Closed (#1019 opened first) |
 | [**OWASP/DockSec**](https://github.com/OWASP/DockSec) | [#465 — Mock KEV catalog in `TestBaselineGate`](https://github.com/OWASP/DockSec/pull/465) | `Python` · `CI` | Approved; closed (#464 merged first) |
-
-**Upstream Bug Reports:** [**IBM/mcp-context-forge#8071**](https://github.com/IBM/mcp-context-forge/issues/8071) — `SafeHTMLSanitizerPlugin` drops content after void or self-closing dangerous tags (`Open`)
 
 <p align="center">
   <img src="assets/divider.svg" alt="" width="100%"/>
