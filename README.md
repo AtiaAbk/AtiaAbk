@@ -31,6 +31,11 @@
   <img src="assets/icons/reddit.svg" width="36" height="36" alt="Reddit"/>
 </a>
 
+<br/><br/>
+<a href="https://orcid.org/0009-0001-0550-5417" target="_blank" title="ORCID">
+  <img src="https://img.shields.io/badge/ORCID-0009--0001--0550--5417-A6CE39?style=flat-square&logo=orcid&logoColor=white" alt="ORCID 0009-0001-0550-5417"/>
+</a>
+
 <br/>
 
 </div>
